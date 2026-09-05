@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Experiment outputs and inputs: regenerate with the data/build_*.py scripts
+# and the experiment entry points rather than committing them.
+runs/
+checkpoints/
+data/cache/
+data/*.pt
+data/*.jsonl
+*.npz
+*.pdf
+*.png

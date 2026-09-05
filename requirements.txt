@@ -1,0 +1,15 @@
+# Core. The categorical simulator, the contextual diagnostic, smoothing,
+# metrics and statistics need only numpy.
+numpy>=1.24
+
+# Needed for every experiment that runs a real expert.
+torch>=2.1
+omegaconf>=2.3
+
+# Needed only to rebuild evaluation sets from the source corpora and to
+# fine-tune the 1.3B experts.
+datasets>=2.14
+transformers>=4.40
+
+# Tests.
+pytest>=7.4

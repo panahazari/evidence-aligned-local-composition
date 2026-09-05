@@ -1,0 +1,29 @@
+# Fine-tune the PROSE expert from the pretrained FS-DFM teacher (1.3B).
+# Run from the code root (the config's paths are relative to it):
+#   python scripts/finetune_expert.py --config configs/expert_mdprose_clean.yaml
+domain: mdprose
+base_ckpt: checkpoints/checkpoint_step_190000.pth
+out_ckpt: checkpoints/experts/mdprose_expert_512_clean.pth
+
+# model / path
+source_kind: uniform        # official FS-DFM checkpoints use a uniform source
+exponent: 1.0
+block_size: 512
+
+# data
+cache_dir: null
+jsonl_file: data/mdprose_train_clean.jsonl
+n_blocks: 12000
+
+# fine-tuning (LoRA recipe proven by the June experts, scaled to block 512)
+mode: lora
+amp: true
+grad_checkpoint: true
+lora_rank: 16
+lora_alpha: 32
+lr: 1.0e-4
+weight_decay: 0.0
+batch_size: 16   # A100-40GB; drop to 4 on V100-16GB
+steps: 6000
+log_every: 100
+seed: 0

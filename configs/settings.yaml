@@ -1,0 +1,91 @@
+# Composition settings per experiment. These mirror the settings table in the
+# paper and are NOT shared across scales: the byte studies take more iterations
+# and more particles because each expert is small enough to afford them.
+#
+# R    recovery iterations        P   particles per expectation
+# K    time samples per energy    eta exponentiated-gradient step size
+# tau  smoothing strength         rate corruption rate
+#
+# tau means different things at different scales. At byte scale it is the
+# strength of a total-variation proximal map; at pretrained scale it is the
+# blend weight of a moving average. The two operators do not share a proximal
+# objective, so no common convergence claim is made.
+
+byte_two_expert:
+  experts: [prose, code]
+  rate: 0.2
+  length: 256
+  R: 30
+  P: 48
+  K: 4
+  eta: 1.0
+  tau: 0.6
+  smoothing: tv
+  windows: 128
+  documents: 64
+
+byte_three_expert:
+  experts: [prose, code, config]
+  rate: 0.2
+  length: 256
+  R: 30
+  P: 48
+  K: 4
+  eta: 1.0
+  tau: 0.6
+  smoothing: tv
+  windows: 256
+  documents: 160
+
+pretrained_1p3b:
+  experts: [prose, code]
+  rate: 0.3
+  length: 512
+  R: 12
+  P: 24
+  K: 2
+  eta: 0.5
+  tau: 0.3
+  smoothing: moving_average
+  windows: 256
+
+natural_arxiv:
+  experts: [arxprose, arxmath]
+  rate: 0.3
+  length: 512
+  R: 12
+  P: 24
+  K: 2
+  eta: 0.5
+  tau: 0.3
+  smoothing: moving_average
+  windows: 256
+  documents: 71
+
+natural_readme:
+  experts: [mdprose, mdcode]
+  rate: 0.3
+  length: 512
+  R: 12
+  P: 24
+  K: 2
+  eta: 0.5
+  tau: 0.3
+  smoothing: moving_average
+  windows: 256
+  documents: 75
+
+# Off-the-shelf pair, reported as a stress test only: it fails the
+# specialization check, and its composed fill is deterministic, so the eight
+# nominal particles are identical and the estimator is a plug-in.
+offtheshelf_7b:
+  experts: [dream, dream-coder]
+  rate: 0.6
+  length: 512
+  R: 6
+  P: 8
+  K: 2
+  eta: 0.5
+  tau: 0.3
+  smoothing: moving_average
+  windows: 64

@@ -1,0 +1,24 @@
+# Fine-tune the arxiv LaTeX math expert from the pretrained FS-DFM teacher (1.3B).
+domain: arxmath
+base_ckpt: checkpoints/checkpoint_step_190000.pth
+out_ckpt: checkpoints/experts/arxmath6k_expert_512.pth
+
+source_kind: uniform
+exponent: 1.0
+block_size: 512
+
+cache_dir: null
+jsonl_file: data/arxmath_train.jsonl
+n_blocks: 12000
+
+mode: lora
+amp: true
+grad_checkpoint: true
+lora_rank: 16
+lora_alpha: 32
+lr: 1.0e-4
+weight_decay: 0.0
+batch_size: 16
+steps: 3000
+log_every: 100
+seed: 0
