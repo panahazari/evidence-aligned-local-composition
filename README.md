@@ -53,19 +53,4 @@ one document are not independent. Seeds are fixed at 0, and within a comparison
 every method shares the experts, corrupted input, channel, decoder and source
 initialization; only the composition weights differ.
 
-## Layout
 
-```
-localcomp/      the method: composed prior, expert energies, evidence update,
-                smoothing, decoders, baselines, metrics, statistics
-experiments/    one entry point per paper section
-analysis/       run JSON to the paper's tables, document-clustered
-data/           evaluation-set construction from the public corpora
-scripts/        fine-tuning and the specialization check
-configs/        per-experiment settings
-tests/          CPU tests, no checkpoint required
-```
-
-## License
-
-MIT, see `LICENSE`.
